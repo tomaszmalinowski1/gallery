@@ -1,6 +1,6 @@
 # PhotoLibrary
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.10.
+This project uses [Angular CLI](https://github.com/angular/angular-cli) version 17.3 (downgraded from 21.2.10 for Node.js 18.13 compatibility).
 
 ## Development server
 
@@ -42,6 +42,12 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 
 ```bash
 ng test
+```
+
+or equivalently:
+
+```bash
+npm test
 ```
 
 ## Running end-to-end tests

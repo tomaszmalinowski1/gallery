@@ -1,9 +1,29 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
+// Angular Material 17 theming (Material 2 Sass API — `mat.theme()` / M3 system
+// variables arrived in Material 19, which requires Angular/Node versions newer
+// than the assessment environment supports).
 @use '@angular/material' as mat;
+
+@include mat.core();
+
+$app-primary: mat.define-palette(mat.$blue-palette, 700);
+$app-accent: mat.define-palette(mat.$light-blue-palette);
+$app-warn: mat.define-palette(mat.$red-palette);
+
+$app-theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $app-primary,
+      accent: $app-accent,
+      warn: $app-warn,
+    ),
+    typography: mat.define-typography-config(
+        $font-family: 'Roboto, sans-serif',
+      ),
+    density: 0,
+  )
+);
+
+@include mat.all-component-themes($app-theme);
 
 html {
   height: 100%;
@@ -11,16 +31,24 @@ html {
   // between a long page (Photos) and a short one (Favorites) doesn't shift the centered
   // layout horizontally when the scrollbar appears/disappears.
   scrollbar-gutter: stable;
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
-      ),
-      typography: Roboto,
-      density: 0,
-    )
-  );
+
+  // Material 19+ defines these `--mat-sys-*` system variables automatically via
+  // `mat.theme()`. Material 17 has no equivalent, so the subset the app's styles
+  // rely on is defined manually here (values from the Material 3 azure light scheme).
+  --mat-sys-primary: #005cbb;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-error: #ba1a1a;
+  --mat-sys-surface: #f9f9ff;
+  --mat-sys-surface-container: #ededf4;
+  --mat-sys-surface-container-high: #e7e8ee;
+  --mat-sys-on-surface: #1a1b20;
+  --mat-sys-on-surface-variant: #44474e;
+  --mat-sys-outline: #74777f;
+  --mat-sys-outline-variant: #c4c6d0;
+  --mat-sys-headline-small: 400 1.5rem / 2rem Roboto, sans-serif;
+  --mat-sys-body-large: 400 1rem / 1.5rem Roboto, sans-serif;
+  --mat-sys-body-medium: 400 0.875rem / 1.25rem Roboto, sans-serif;
+  --mat-sys-label-large: 500 0.875rem / 1.25rem Roboto, sans-serif;
 }
 
 body {
@@ -30,8 +58,7 @@ body {
   color-scheme: light;
 
   // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
+  // the system-level CSS variables defined above.
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
