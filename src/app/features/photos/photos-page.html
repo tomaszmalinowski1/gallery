@@ -1,0 +1,34 @@
+<div class="photos-page">
+  <div class="photos-page__grid">
+    @for (photo of stream.photos(); track photo.id) {
+      <app-photo-card
+        [photo]="photo"
+        [favorited]="favorites.isFavorite(photo.id)"
+        [pressed]="favorites.isFavorite(photo.id)"
+        [ariaLabel]="
+          favorites.isFavorite(photo.id)
+            ? 'Remove photo ' + photo.id + ' from favorites'
+            : 'Add photo ' + photo.id + ' to favorites'
+        "
+        [priority]="$index < priorityCount"
+        (cardClick)="onPhotoClick(photo)"
+      />
+    }
+  </div>
+
+  <div
+    class="photos-page__sentinel"
+    role="status"
+    appInfiniteScroll
+    [disabled]="stream.loading()"
+    (scrolled)="stream.loadMore()"
+  >
+    @if (stream.loading()) {
+      <mat-spinner diameter="40" aria-label="Loading more photos" />
+    } @else if (stream.loadError()) {
+      <button type="button" class="photos-page__retry" (click)="stream.loadMore()">
+        Couldn't load photos — tap to retry
+      </button>
+    }
+  </div>
+</div>

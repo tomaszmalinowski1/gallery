@@ -1,0 +1,19 @@
+<div class="photo-detail-page">
+  @if (!imageSettled()) {
+    <mat-spinner diameter="40" role="status" aria-label="Loading photo" />
+  }
+  <!-- The img stays in the DOM (hidden, not removed) so the browser keeps loading it. -->
+  <img
+    class="photo-detail-page__image"
+    [class.photo-detail-page__image--loading]="!imageSettled()"
+    [src]="photo().url"
+    [alt]="'Photo ' + id()"
+    (load)="imageSettled.set(true)"
+    (error)="imageSettled.set(true)"
+  />
+  @if (imageSettled()) {
+    <button mat-flat-button color="primary" class="photo-detail-page__remove" (click)="removeFromFavorites()">
+      Remove from favorites
+    </button>
+  }
+</div>

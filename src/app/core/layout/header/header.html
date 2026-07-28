@@ -1,0 +1,21 @@
+<header class="app-header">
+  <nav class="app-header__nav" aria-label="Main">
+    <a
+      class="app-header__link"
+      routerLink="/"
+      routerLinkActive="app-header__link--active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+    >
+      Photos
+    </a>
+    <a
+      class="app-header__link"
+      routerLink="/favorites"
+      [class.app-header__link--active]="favoritesActive()"
+      [attr.aria-current]="favoritesActive() ? 'page' : null"
+    >
+      Favorites
+    </a>
+  </nav>
+</header>

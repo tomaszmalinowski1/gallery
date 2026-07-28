@@ -1,0 +1,21 @@
+<button
+  type="button"
+  class="photo-card"
+  [class.photo-card--favorited]="favorited()"
+  (click)="cardClick.emit()"
+  [attr.aria-pressed]="pressed() ?? null"
+  [attr.aria-label]="ariaLabel()"
+>
+  <img
+    class="photo-card__image"
+    [src]="photo().thumbnailUrl"
+    [alt]="'Photo ' + photo().id"
+    [attr.loading]="priority() ? 'eager' : 'lazy'"
+    [attr.fetchpriority]="priority() ? 'high' : null"
+  />
+  @if (favorited()) {
+    <span class="photo-card__badge">
+      <mat-icon>favorite</mat-icon>
+    </span>
+  }
+</button>

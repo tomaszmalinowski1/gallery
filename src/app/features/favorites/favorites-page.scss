@@ -1,0 +1,27 @@
+.favorites-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+// Column counts come from GALLERY_CONFIG via CSS custom properties set on the app root.
+.favorites-page__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--gallery-columns-mobile, 1), 1fr);
+  gap: 20px;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(var(--gallery-columns-tablet, 2), 1fr);
+  }
+
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(var(--gallery-columns-desktop, 3), 1fr);
+  }
+}
+
+.favorites-page__empty {
+  text-align: center;
+  margin-top: 64px;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-large);
+}

@@ -1,0 +1,28 @@
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 16px 48px;
+  text-align: center;
+}
+
+.not-found-page__code {
+  margin: 0;
+  font-size: 96px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--mat-sys-outline);
+}
+
+.not-found-page__title {
+  margin: 0;
+  font: var(--mat-sys-headline-small);
+}
+
+.not-found-page__hint {
+  margin: 0 0 12px;
+  color: var(--mat-sys-on-surface-variant);
+}

@@ -1,0 +1,17 @@
+<div class="favorites-page">
+  @if (favorites.count() === 0) {
+    <p class="favorites-page__empty">No favorites yet — tap a photo on the Photos tab to add one.</p>
+  } @else {
+    <div class="favorites-page__grid">
+      @for (photo of favorites.favorites(); track photo.id) {
+        <app-photo-card
+          [photo]="photo"
+          [favorited]="true"
+          [ariaLabel]="'Open photo ' + photo.id"
+          [priority]="$index < priorityCount"
+          (cardClick)="open(photo)"
+        />
+      }
+    </div>
+  }
+</div>
